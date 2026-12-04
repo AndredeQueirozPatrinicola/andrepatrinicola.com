@@ -122,6 +122,7 @@ export type Publication = {
   url: string;
   articleTitle: string;
   articleExcerpt: string;
+  previewImageUrl?: string;
   status: PublicationStatus;
   version: number;
   scheduledAt?: string;

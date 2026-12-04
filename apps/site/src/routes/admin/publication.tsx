@@ -39,6 +39,8 @@ function toLocalInput(date: Date): string {
 }
 
 function PostPreview({ publication, text }: { publication: Publication; text: string }) {
+  const [unavailableImage, setUnavailableImage] = useState<string>();
+  const image = publication.previewImageUrl;
   return (
     <div className="admin-post-preview" aria-label="Prévia do post">
       <div className="admin-post-author">
@@ -52,6 +54,10 @@ function PostPreview({ publication, text }: { publication: Publication; text: st
       </div>
       <p className="admin-post-text">{text || "…"}</p>
       <a className="admin-post-link" href={publication.url} target="_blank" rel="noreferrer">
+        {image && unavailableImage !== image && (
+          <img src={image} alt="" width={1200} height={630} onError={() => setUnavailableImage(image)} />
+        )}
+        {image && unavailableImage === image && <span className="admin-muted">A imagem de compartilhamento está indisponível.</span>}
         <strong>{publication.articleTitle}</strong>
         <span className="admin-muted">{new URL(publication.url).host}</span>
       </a>
@@ -88,7 +94,13 @@ export default function PublicationRoute() {
   if (resource.loading) return <Loading />;
   if (resource.error || !publication) return <ErrorState error={resource.error} onRetry={resource.reload} />;
 
-  const set = (next: Publication) => resource.setData((current) => ({ linkedin: current?.linkedin ?? null, publication: next }));
+  const set = (next: Publication) => resource.setData((current) => ({
+    linkedin: current?.linkedin ?? null,
+    publication: {
+      ...next,
+      previewImageUrl: next.previewImageUrl ?? (current?.publication.id === next.id ? current.publication.previewImageUrl : undefined),
+    },
+  }));
   const editable = ["draft", "approved", "failed"].includes(publication.status) && !publication.lastError?.uncertain;
   const changed = text !== publication.text;
   const uncertain = Boolean(publication.lastError?.uncertain);
