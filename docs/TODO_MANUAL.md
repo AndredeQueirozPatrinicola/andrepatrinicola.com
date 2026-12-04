@@ -191,8 +191,9 @@ terraform -chdir=infra apply studio-disable.tfplan
 - [x] Publicar a API, habilitar `studio_editorial_mcp_enabled=true` em produção
   e publicar o Studio com o botão de aprovação de revisão.
 - [x] Enviar a capa, validar o SEO de PT, EN e ES e solicitar revisão via MCP.
-- [ ] Abrir o [artigo sobre MCP no Studio](https://andrepatrinicola.com.br/admin/articles/312b0c92-13cf-4d0c-8db6-42c932cc3c27/edit)
+- [x] Abrir o [artigo sobre MCP no Studio](https://andrepatrinicola.com.br/admin/articles/312b0c92-13cf-4d0c-8db6-42c932cc3c27/edit)
   e clicar em **Aprovar esta versão para publicação via MCP** no painel
   **Publicação**. A aprovação corresponde à versão exibida.
-- [ ] Aprovar separadamente o texto de divulgação no LinkedIn, depois de o
-  artigo estar no ar. O MCP usa a API oficial do LinkedIn para o envio.
+- [x] Publicar as três versões do artigo e preparar a divulgação em português via MCP.
+- [ ] Abrir o [rascunho de divulgação no Studio](https://andrepatrinicola.com.br/admin/publications/76867113-a7c5-8ad5-abda-6852e7bdf324)
+  e clicar em **Aprovar texto**. O MCP usa a API oficial do LinkedIn para o envio.
