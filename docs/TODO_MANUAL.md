@@ -188,10 +188,11 @@ terraform -chdir=infra apply studio-disable.tfplan
 
 ## Ativação do MCP editorial
 
-- [ ] Autorizar o rollout do MCP editorial em produção. Publicar a API primeiro,
-  revisar o Terraform da API com `studio_editorial_mcp_enabled=true` e depois
-  publicar o site com o botão de aprovação de revisão no Studio.
-- [ ] Aprovar no Studio a revisão final do artigo, com os idiomas desejados,
-  depois de conferir capa e SEO. A aprovação corresponde à versão exibida.
+- [x] Publicar a API, habilitar `studio_editorial_mcp_enabled=true` em produção
+  e publicar o Studio com o botão de aprovação de revisão.
+- [x] Enviar a capa, validar o SEO de PT, EN e ES e solicitar revisão via MCP.
+- [ ] Abrir o [artigo sobre MCP no Studio](https://andrepatrinicola.com.br/admin/articles/312b0c92-13cf-4d0c-8db6-42c932cc3c27/edit)
+  e clicar em **Aprovar esta versão para publicação via MCP** no painel
+  **Publicação**. A aprovação corresponde à versão exibida.
 - [ ] Aprovar separadamente o texto de divulgação no LinkedIn, depois de o
   artigo estar no ar. O MCP usa a API oficial do LinkedIn para o envio.
