@@ -33,6 +33,7 @@ export type Article = {
   updatedBy: string;
   version: number;
   revisionCount: number;
+  integrationReview?: { id: string; version: number; locales: Locale[]; requestedAt: string; approvedAt?: string };
   live?: { revision: number; seq: number; slugs: LocaleSlugs; publishedAt: string; updatedAt: string };
   pending?: {
     action: "publish" | "unpublish";

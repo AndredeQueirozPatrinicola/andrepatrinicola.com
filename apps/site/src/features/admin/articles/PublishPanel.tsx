@@ -63,6 +63,7 @@ export function PublishPanel({ draft }: { draft: ArticleDraft }) {
   const { notify } = useToast();
   const navigate = useNavigate();
   const article = draft.server;
+  const review = article.integrationReview;
   const [selected, setSelected] = useState<Locale[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<"unpublish" | "archive" | "delete" | null>(null);
@@ -148,6 +149,31 @@ export function PublishPanel({ draft }: { draft: ArticleDraft }) {
       <h2 id="publish-title" className="admin-panel-title">
         Publicação
       </h2>
+
+      {review && article.status === "draft" && (
+        <div className="admin-live">
+          <p>
+            Revisão solicitada via MCP · versão {review.version} · {review.locales.map((locale) => localeLabel[locale]).join(", ")}
+          </p>
+          {review.version !== article.version ? (
+            <p>O conteúdo mudou. A integração precisa solicitar uma nova revisão.</p>
+          ) : review.approvedAt ? (
+            <p>Aprovada para publicação via integração em {formatDateTime(review.approvedAt)}.</p>
+          ) : (
+            <button
+              className="admin-button"
+              type="button"
+              disabled={busy}
+              onClick={() => void simple(
+                () => api.articles.approveIntegrationReview(article.id, { version: review.version, reviewId: review.id }),
+                "Versão aprovada. A integração autorizada já pode iniciar a publicação.",
+              )}
+            >
+              Aprovar esta versão para publicação via MCP
+            </button>
+          )}
+        </div>
+      )}
 
       {article.live ? (
         <div className="admin-live">

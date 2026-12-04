@@ -9,6 +9,13 @@ and a blog, in Portuguese, English and Spanish. Articles are written in
 Every page is pre-rendered to static HTML (React Router in framework mode with
 `ssr: false`) and served from S3 through CloudFront. There is no runtime server.
 
+The [portfolio evolution diagnosis and roadmap](docs/PORTFOLIO_EVOLUTION.md)
+covers the site and its API, including agentic publishing, the professional
+profile and content distribution.
+
+The [Portfolio Studio MCP](packages/portfolio-mcp/README.md) provides local
+stdio tools for drafts, SEO, images, editorial review and LinkedIn distribution.
+
 ## Structure
 
 ```text

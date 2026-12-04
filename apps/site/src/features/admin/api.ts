@@ -111,6 +111,8 @@ export function createStudioApi({ apiUrl, getAccessToken, onUnauthorized, fetch:
       remove: (articleId: string) => request<void>("DELETE", `/admin/articles/${id(articleId)}`),
       archive: (articleId: string) => request<Article>("POST", `/admin/articles/${id(articleId)}/archive`),
       unarchive: (articleId: string) => request<Article>("POST", `/admin/articles/${id(articleId)}/unarchive`),
+      approveIntegrationReview: (articleId: string, input: { version: number; reviewId: string }) =>
+        request<Article>("POST", `/admin/articles/${id(articleId)}/approve-integration-review`, input),
       publish: (articleId: string, input: { version: number; locales?: Locale[] }) =>
         request<{ deployment: Deployment; article: Article }>("POST", `/admin/articles/${id(articleId)}/publish`, input),
       unpublish: (articleId: string, input: { version: number }) =>
