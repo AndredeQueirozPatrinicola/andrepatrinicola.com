@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 
+import { aqpWebsite } from "../../content/aqp";
 import { useI18n } from "../../i18n/context";
 import { localePath } from "../../i18n/paths";
 import { primaryNavigation } from "../../routing/navigation";
@@ -26,6 +27,9 @@ export function SiteHeader() {
                   <NavLink to={localePath(locale, item.path)}>{messages.nav[item.key]}</NavLink>
                 </li>
               ))}
+              <li>
+                <a href={aqpWebsite[locale]} hrefLang={locale === "pt" ? "pt-BR" : "en"}>AQP Software</a>
+              </li>
             </ul>
           </nav>
         )}

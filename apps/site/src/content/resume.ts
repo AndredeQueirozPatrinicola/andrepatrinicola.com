@@ -1,12 +1,12 @@
 import type { Localized } from "../domain/localized";
 import type { YearMonth } from "../domain/resume";
 import type { Locale } from "../i18n/config";
+import { aqpWebsite } from "./aqp";
 import { profile } from "./profile";
 
 /**
- * Source: résumé v4 (pt and en), plus public GitHub repositories for the
- * personal projects and the "games and graphics" skills. Nothing here should
- * go beyond what those sources document.
+ * Sources: résumé v4 (pt and en), the December 2026 LinkedIn profile export,
+ * and documentation for the AQP Software and Portfolio Studio projects.
  */
 
 type SkillEntry = { id: string; name: string | Localized };
@@ -35,7 +35,7 @@ type ProjectEntry = {
   description: Localized;
   /** Internal paths are relative to the locale prefix. */
   path?: string;
-  url?: string;
+  url?: string | Localized;
   skills: string[];
 };
 
@@ -75,11 +75,18 @@ export const skillAreas: SkillAreaEntry[] = [
     title: { pt: "Infraestrutura e frontend", en: "Infrastructure and frontend", es: "Infraestructura y frontend" },
     skills: [
       { id: "aws", name: "AWS" },
+      { id: "terraform", name: "Terraform" },
+      { id: "github-actions", name: "GitHub Actions" },
       { id: "docker", name: "Docker" },
       { id: "linux", name: "Linux" },
       { id: "git", name: "Git" },
       { id: "react", name: "React" },
     ],
+  },
+  {
+    id: "developer-tools",
+    title: { pt: "Ferramentas de desenvolvimento", en: "Developer tools", es: "Herramientas de desarrollo" },
+    skills: [{ id: "mcp", name: "Model Context Protocol (MCP)" }],
   },
   {
     id: "games",
@@ -99,10 +106,28 @@ export const skillAreas: SkillAreaEntry[] = [
 
 export const experiences: ExperienceEntry[] = [
   {
+    id: "privacy",
+    role: { pt: "Engenheiro de Software", en: "Software Engineer", es: "Ingeniero de Software" },
+    company: "Privacy",
+    start: "2026-12",
+    context: {
+      pt: "Atuação na equipe de engenharia da Privacy por meio da consultoria Talent Four.",
+      en: "Working with Privacy’s engineering team through a consulting engagement with Talent Four.",
+      es: "Colaboración con el equipo de ingeniería de Privacy a través de la consultora Talent Four.",
+    },
+    highlights: {
+      pt: ["Desenvolvimento, manutenção e evolução de sistemas em produção para uma plataforma digital da creator economy."],
+      en: ["Developing, maintaining and evolving production systems for a digital platform in the creator economy."],
+      es: ["Desarrollo, mantenimiento y evolución de sistemas en producción para una plataforma digital de la economía de creadores."],
+    },
+    skills: [],
+  },
+  {
     id: "pixit",
-    role: { pt: "Desenvolvedor Full Stack", en: "Full Stack Developer", es: "Desarrollador Full Stack" },
+    role: { pt: "Engenheiro de Software", en: "Software Engineer", es: "Ingeniero de Software" },
     company: "Pixit Innovative Solutions",
     start: "2024-05",
+    end: "2026-12",
     context: {
       pt: "Produtos SaaS, plataformas de educação corporativa e experiências digitais interativas.",
       en: "SaaS products, corporate learning platforms and interactive digital experiences.",
@@ -198,6 +223,28 @@ export const experiences: ExperienceEntry[] = [
 
 export const projects: ProjectEntry[] = [
   {
+    id: "aqp-software",
+    title: "AQP Software",
+    description: {
+      pt: "Fundador da AQP Software, iniciativa independente de engenharia de software e desenvolvimento de produtos. Construo o Agent Workspace, uma ferramenta local para coordenar agentes de código, isolar mudanças em Git worktrees e acompanhar revisões.",
+      en: "Founder of AQP Software, an independent software engineering and product development studio. I build Agent Workspace, a local tool for coordinating coding agents, isolating changes in Git worktrees and tracking reviews.",
+      es: "Fundador de AQP Software, una iniciativa independiente de ingeniería de software y desarrollo de productos. Desarrollo Agent Workspace, una herramienta local para coordinar agentes de programación, aislar cambios con Git worktrees y seguir las revisiones.",
+    },
+    url: aqpWebsite,
+    skills: ["typescript", "git", "aws", "terraform", "github-actions"],
+  },
+  {
+    id: "portfolio-studio",
+    title: "Portfolio Studio",
+    description: {
+      pt: "CMS e API para publicar este portfólio em três idiomas. Um servidor MCP permite a agentes editar rascunhos, imagens e SEO. A publicação no site e no LinkedIn passa por aprovação humana.",
+      en: "CMS and API for publishing this portfolio in three languages. An MCP server lets agents edit drafts, images and SEO metadata. Publishing to the site and LinkedIn requires human approval.",
+      es: "CMS y API para publicar este portafolio en tres idiomas. Un servidor MCP permite a los agentes editar borradores, imágenes y metadatos SEO. La publicación en el sitio y en LinkedIn requiere aprobación humana.",
+    },
+    path: "/blog",
+    skills: ["typescript", "rest", "aws", "github-actions", "mcp"],
+  },
+  {
     id: "games",
     title: "andevengine",
     description: {
@@ -289,4 +336,8 @@ export const resumeDocuments: Record<Locale, { label: Localized; href: string; l
   ],
 };
 
-export const resumeSummary = profile.summary;
+export const resumeSummary = {
+  pt: `${profile.summary.pt} Na AQP Software, desenvolvo produtos próprios e ferramentas para equipes de engenharia.`,
+  en: `${profile.summary.en} At AQP Software, I build independent products and tools for engineering teams.`,
+  es: `${profile.summary.es} En AQP Software desarrollo productos propios y herramientas para equipos de ingeniería.`,
+} satisfies Localized;

@@ -27,6 +27,7 @@ type SkillTagsProps = {
 };
 
 function SkillTags({ skills, names, active, label }: SkillTagsProps) {
+  if (skills.length === 0) return null;
   return (
     <ul className="resume-tags" aria-label={label}>
       {skills.map((id) => (

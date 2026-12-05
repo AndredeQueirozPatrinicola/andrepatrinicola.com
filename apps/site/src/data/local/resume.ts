@@ -36,7 +36,9 @@ export function createLocalResumeRepository(): ResumeRepository {
           id: project.id,
           title: project.title,
           description: localize(project.description, locale),
-          href: project.path ? localePath(locale, project.path) : (project.url ?? ""),
+          href: project.path
+            ? localePath(locale, project.path)
+            : (typeof project.url === "string" ? project.url : project.url?.[locale] ?? ""),
           skills: project.skills,
         })),
         education: education.map((entry) => ({
